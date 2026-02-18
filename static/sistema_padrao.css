@@ -1,0 +1,267 @@
+/* =========================
+   ServCredi - Header padrão
+   Prefixo: servcredi_
+   Este arquivo define o contrato visual institucional do header.
+   Alteracoes nao autorizadas em classes `servcredi_*` podem quebrar
+   consistencia entre sistemas e ferir norma de desenvolvimento seguro.
+   ========================= */
+
+:root{
+  /* Tipografia e espaçamento */
+  --servcredi_font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --servcredi_radius: 14px;
+  --servcredi_shadow: 0 10px 30px rgba(0,0,0,.08);
+
+  /* Tema CLARO (default) */
+  --servcredi_bg: #f6f7fb;
+  --servcredi_surface: rgba(255,255,255,.86);
+  --servcredi_border: rgba(15,23,42,.12);
+  --servcredi_text: #0f172a;
+  --servcredi_muted: rgba(15,23,42,.65);
+
+  --servcredi_primary: #111827; /* botão principal */
+  --servcredi_primary_text: #ffffff;
+
+  --servcredi_btn_bg: rgba(15,23,42,.06);
+  --servcredi_btn_border: rgba(15,23,42,.12);
+
+  --servcredi_badge_bg: rgba(15,23,42,.06);
+  --servcredi_badge_border: rgba(15,23,42,.12);
+
+  --servcredi_focus: rgba(59,130,246,.45);
+}
+
+/* Tema ESCURO automático */
+@media (prefers-color-scheme: dark){
+  :root{
+    --servcredi_bg: #0b1220;
+    --servcredi_surface: rgba(15,23,42,.72);
+    --servcredi_border: rgba(148,163,184,.20);
+    --servcredi_text: #e5e7eb;
+    --servcredi_muted: rgba(229,231,235,.70);
+
+    --servcredi_primary: #e5e7eb;
+    --servcredi_primary_text: #0b1220;
+
+    --servcredi_btn_bg: rgba(148,163,184,.12);
+    --servcredi_btn_border: rgba(148,163,184,.22);
+
+    --servcredi_badge_bg: rgba(148,163,184,.12);
+    --servcredi_badge_border: rgba(148,163,184,.22);
+
+    --servcredi_shadow: 0 12px 36px rgba(0,0,0,.35);
+  }
+}
+
+/* Base da página */
+html{
+  /* Evita "pulo" lateral quando a barra de rolagem aparece/desaparece */
+  scrollbar-gutter: stable;
+}
+
+body{
+  margin: 0;
+   font-family: var(--servcredi_font);
+  background: var(--servcredi_bg);
+  color: var(--servcredi_text); 
+}
+
+/* ---------- Header (estrutura obrigatoria compartilhada) ---------- */
+.servcredi_header{
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, var(--servcredi_surface), rgba(255,255,255,0));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--servcredi_border);
+}
+
+.servcredi_header__inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.servcredi_brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.servcredi_titles{
+  display: flex;
+  /*flex-direction: column;*/
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.servcredi_systemname{
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  line-height: 1.15;
+  max-width: min(62vw, 680px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.servcredi_signature{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--servcredi_muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.servcredi_signature__label{
+  opacity: .85;
+}
+
+.servcredi_badge{
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--servcredi_badge_bg);
+  border: 1px solid var(--servcredi_badge_border);
+  max-width: 520px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ações */
+.servcredi_actions{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.servcredi_btn{
+  appearance: none;
+  border: 1px solid var(--servcredi_btn_border);
+  background: var(--servcredi_btn_bg);
+  color: var(--servcredi_text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .08s ease, background .2s ease, border-color .2s ease;
+  text-decoration: none;
+}
+
+.servcredi_btn:hover{ transform: translateY(-1px); }
+
+.servcredi_btn:focus{
+  outline: none;
+  box-shadow: 0 0 0 4px var(--servcredi_focus);
+}
+
+.servcredi_btn--primary{
+  background: var(--servcredi_primary);
+  color: var(--servcredi_primary_text);
+  border-color: rgba(0,0,0,0);
+}
+
+.servcredi_btn--home{
+  padding: 5px 8px;
+  border-radius: 9px;
+  font-size: 12px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.servcredi_logo_img{
+  max-width: 100%;
+}
+
+/* Ícones simples via CSS (sem libs) */
+.servcredi_icon{
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  position: relative;
+}
+
+.servcredi_icon--home::before{
+  content:"";
+  position:absolute;
+  inset: 2px 3px 4px 3px;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  transform: rotate(0deg);
+}
+
+.servcredi_icon--home::after{
+  content:"";
+  position:absolute;
+  width: 10px; height: 10px;
+  left: 3px; top: -1px;
+  border-left: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.servcredi_icon--back::before{
+  content:"";
+  position:absolute;
+  left: 1px; top: 7px;
+  width: 12px; height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.servcredi_icon--back::after{
+  content:"";
+  position:absolute;
+  left: 1px; top: 4px;
+  width: 8px; height: 8px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* Responsivo
+   Mantem legibilidade do header institucional em telas menores sem
+   alterar a semantica dos elementos obrigatorios.
+*/
+@media (max-width: 720px){
+  .servcredi_signature{ display:none; }
+  .servcredi_header__inner{ gap: 6px; }
+  .servcredi_systemname{ max-width: calc(100vw - 150px); }
+}
+
+@media (max-width: 420px){
+  .servcredi_btn--home{
+    padding: 5px 7px;
+    min-width: 34px;
+    justify-content: center;
+  }
+  .servcredi_btn__text{
+    display: none;
+  }
+  .servcredi_systemname{
+    max-width: calc(100vw - 105px);
+  }
+}
+
+

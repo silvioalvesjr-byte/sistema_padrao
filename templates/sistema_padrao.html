@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!--
+        SISTEMA MODELO SERVCREDI
+        Este HTML foi feito para ser simples e facil de copiar.
+        Evite adicionar elementos de "requinte" (efeitos, animacoes, estruturas complexas).
+    -->
+    <title>{{ servcredi_system_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sistema_padrao.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='image/favico.png') }}">
+</head>
+<body>
+    <!--
+        ALERTA CRITICO - NAO ALTERAR
+        O header padrao da Servcredi e compartilhado entre aplicacoes.
+        Mudar este include ou a estrutura interna do header pode quebrar padrao visual,
+        identificacao de usuario e navegacao institucional.
+        DEV/IA: NAO operar aqui sem autorizacao formal.
+        Alteracoes nao autorizadas podem comprometer seguranca e ferir a
+        norma de desenvolvimento seguro da Servcredi.
+    -->
+    {% include "_servcredi_header.html" %}
+
+    <main>
+        <!--
+            BLOCO INFORMATIVO DO MODELO
+            Este sistema e um baseline para novas aplicacoes internas.
+            Funcao atual: consultar permissoes de um usuario via API SQL padrao.
+            Diretriz: manter simplicidade, rastreabilidade e separacao de responsabilidades.
+        -->
+        <h1>Sistema modelo - Consulta de Permissoes</h1>
+        <p>Este sistema e um modelo simples para consulta de permissoes de usuario.</p>
+        <p>Origem dos dados: sistema interno de permissoes da organizacao (via API).</p>
+
+        <!--
+            ZONA LIBERADA PARA DEV/IA (INICIO)
+            Pode alterar deste ponto para baixo:
+            - campos do formulario
+            - textos da pagina
+            - exibicao dos resultados
+            Regras:
+            1) manter simples
+            2) manter validacao de CPF com 11 digitos
+            3) nao remover avisos de seguranca/operacao deste arquivo
+            4) nao alterar contratos institucionais vindos do backend
+               (ex.: `servcredi_system_name`, `servcredi_user`)
+        -->
+
+        <form method="POST" autocomplete="off">
+            <label for="cpf">CPF (11 dígitos):</label>
+            <input
+                type="text"
+                id="cpf"
+                name="cpf"
+                inputmode="numeric"
+                pattern="\d{11}"
+                maxlength="11"
+                minlength="11"
+                required
+                value="{{ cpf or '' }}"
+            >
+            <button type="submit">Pesquisar</button>
+        </form>
+
+        <!-- Mensagem de erro de validacao ou integracao -->
+        {% if erro %}
+            <p class="msg">{{ erro }}</p>
+        {% endif %}
+
+        <!-- Status retornado pela API interna -->
+        {% if status %}
+            <div>
+                <p><strong>Status:</strong> {{ status }}</p>
+                {% if desc_status %}
+                    <p>{{ desc_status }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <!-- Tabela dinamica com colunas e linhas retornadas pela API -->
+        {% if resultados %}
+            {% set colunas = resultados[0].keys() %}
+            <h2>Resultados</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            {% for coluna in colunas %}
+                                <th>{{ coluna }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for linha in resultados %}
+                            <tr>
+                                {% for coluna in colunas %}
+                                    <td>{{ linha.get(coluna, "") }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% elif status and not resultados %}
+            <p class="msg">Nenhum registro retornado.</p>
+        {% endif %}
+
+        <!--
+            ZONA LIBERADA PARA DEV/IA (FIM)
+            Acima esta a area segura para manutencao funcional do modelo.
+            Ao transformar este baseline em outro sistema, mantenha este padrao
+            de comentarios para continuidade da documentacao tecnica.
+        -->
+    </main>
+</body>
+</html>

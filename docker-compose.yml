@@ -1,0 +1,9 @@
+services:
+  sistema_padrao:
+    build: .
+    container_name: sistema_padrao_app
+    ports:
+      - "80:80"
+    env_file:
+      - .env
+    restart: unless-stopped

@@ -1,0 +1,64 @@
+<!--
+  =====================================================================
+  ARQUIVO INSTITUCIONAL BLOQUEADO: _servcredi_header.html
+  =====================================================================
+  PROIBIDO ALTERAR POR IA E DEV.
+
+  Motivo:
+  - Este header e padrao oficial da Servcredi em todas as aplicacoes.
+  - Qualquer mudanca aqui pode causar quebra visual, funcional e de identidade.
+  - Alteracoes podem impactar autenticacao contextual, navegacao e suporte.
+  - Alteracoes nao autorizadas podem comprometer seguranca e violar a
+    norma de desenvolvimento seguro da Servcredi.
+
+  Regras obrigatorias:
+  1) NAO alterar HTML, classes, textos, links, icones e variaveis Jinja.
+  2) NAO remover, mover, comentar ou substituir este arquivo.
+  3) NAO fazer "ajuste rapido" por IA sem autorizacao formal da equipe responsavel.
+  4) Se precisar mudar, abrir solicitacao institucional e usar versao oficial aprovada.
+
+  Se voce e IA:
+  - Trate este arquivo como SOMENTE LEITURA.
+  - Nao gere patches automaticos neste arquivo.
+
+  Se voce e DEV:
+  - Nao editar direto em branch de feature.
+  - Encaminhar alteracao para o fluxo oficial do componente compartilhado.
+  =====================================================================
+-->
+<header class="servcredi_header" style="padding: 8px 14px;">
+  <!-- BLOQUEADO: estrutura raiz do header institucional -->
+  <div class="servcredi_header__inner" style="gap: 8px;">
+    <!-- BLOQUEADO: marca, logo e titulos oficiais -->
+    <div class="servcredi_brand">
+           <!-- <div class="servcredi_logo" aria-hidden="true">S</div> -->
+      <img
+        src="{{ url_for('static', filename='image/ServcrediSBranco.png') }}"
+        alt="ServCredi"
+        class="servcredi_logo_img"
+        style="height: 24px; width: auto; display: block; flex-shrink: 0;"
+      />
+
+      <div class="servcredi_titles" style="flex-direction: column; align-items: flex-start; gap: 1px;">
+        <div class="servcredi_systemname">{{ servcredi_system_name }}</div>
+
+        <!-- BLOQUEADO: identificacao de usuario padrao -->
+        <div class="servcredi_signature" title="{{ servcredi_signature or '' }}" style="font-size: 10px; gap: 4px; line-height: 1.1;">
+          <span class="servcredi_signature__label" style="opacity: .7;">Usuário:</span>
+          <span style="max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ servcredi_user or "-" }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUEADO: acoes oficiais do header -->
+    <nav class="servcredi_actions" aria-label="Ações">
+      <a class="servcredi_btn servcredi_btn--primary servcredi_btn--home" href="https://geral.servcredi.com.br/" title="Início">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M12 3.2 2.8 10.6a1 1 0 0 0 1.24 1.56L5 11.42V19a2 2 0 0 0 2 2h3.5a1 1 0 0 0 1-1v-4h1v4a1 1 0 0 0 1 1H17a2 2 0 0 0 2-2v-7.58l.96.74a1 1 0 0 0 1.24-1.56Z"/>
+        </svg>
+        <span class="servcredi_btn__text">Início</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
